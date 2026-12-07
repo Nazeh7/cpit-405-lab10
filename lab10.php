@@ -71,20 +71,20 @@ $host = "localhost";
 $username = "root";
 $password = "";
 
-$conn = new mysqli($host, $username, $password);
+try {
+    $conn = new mysqli($host, $username, $password);
 
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
-
-$result = $conn->query("SHOW DATABASES;");
-if ($result && $result->num_rows > 0) {
-    while ($row = $result->fetch_assoc()) {
-        echo "- " . $row["Database"] . "\n";
+    $result = $conn->query("SHOW DATABASES;");
+    if ($result && $result->num_rows > 0) {
+        while ($row = $result->fetch_assoc()) {
+            echo "- " . $row["Database"] . "\n";
+        }
+    } else {
+        echo "No databases found.\n";
     }
-} else {
-    echo "No databases found.\n";
-}
 
-$conn->close();
+    $conn->close();
+} catch (mysqli_sql_exception $e) {
+    echo "Connection failed: " . $e->getMessage() . "\n";
+}
 ?>
